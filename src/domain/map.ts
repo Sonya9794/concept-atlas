@@ -46,11 +46,18 @@ export interface CanvasPosition {
   y: number
 }
 
+export interface ConceptExample {
+  id: string
+  prompt: string
+  solution: string
+}
+
 export interface ConceptNode {
   id: string
   title: string
   description: string
   notes: string
+  examples: ConceptExample[]
   position: CanvasPosition
   color: PaletteColor
   categoryId: string
@@ -70,6 +77,9 @@ export interface ConceptConnection {
   notes: string
   color: PaletteColor
   directed: boolean
+  bidirectional?: boolean
+  sourceHandle?: string
+  targetHandle?: string
 }
 
 export interface MapViewport {

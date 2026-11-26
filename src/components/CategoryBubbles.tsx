@@ -21,7 +21,6 @@ interface CategoryBubblesProps {
   categories: ConceptCategory[]
   nodes: ConceptNode[]
   connections: ConceptConnection[]
-  visible: boolean
 }
 
 const NODE_WIDTH = 210
@@ -107,7 +106,6 @@ export function CategoryBubbles({
   categories,
   nodes,
   connections,
-  visible,
 }: CategoryBubblesProps) {
   const [hoveredCategoryId, setHoveredCategoryId] = useState<string | null>(
     null,
@@ -167,8 +165,6 @@ export function CategoryBubbles({
   const updatePointer = (event: MouseEvent<SVGPathElement>) => {
     setPointer({ x: event.clientX + 14, y: event.clientY + 14 })
   }
-
-  if (!visible) return null
 
   return (
     <>

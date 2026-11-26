@@ -5,6 +5,7 @@ export interface ConceptNodeData extends Record<string, unknown> {
   title: string
   description: string
   color: PaletteColor
+  connecting: boolean
 }
 
 export type ConceptFlowNode = Node<ConceptNodeData, 'concept'>
@@ -25,7 +26,7 @@ export function ConceptNodeCard({ data, selected }: NodeProps<ConceptFlowNode>) 
 
   return (
     <div
-      className={`concept-node${selected ? ' concept-node--selected' : ''}`}
+      className={`concept-node${selected ? ' concept-node--selected' : ''}${data.connecting ? ' concept-node--connecting' : ''}`}
       style={{
         '--node-surface': colors.surface,
         '--node-border': colors.border,
